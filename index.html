@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Currency Converter — Home</title>
+    <link rel="stylesheet" href="../css/convert.css">
+</head>
+<body>
+    <header class="nav">
+        <h1>XYZ-COMPANY</h1>
+        <button class="ghost-btn theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+            Dark mode
+        </button>
+    </header>
+
+    <main class="home-container">
+        <section class="home-content">
+            <h2>About this application</h2>
+            <p>This simple Currency Exchange Platform lets you convert amounts between common currencies using example exchange rates.</p>
+
+            <h3>Features</h3>
+            <ul>
+                <li>Convert between USD, EUR, GBP, JPY, CNY, and RWF (examples).</li>
+                <li>Pivot conversion via USD using a local rates table (placeholder values).</li>
+                <li>Formatted results with two decimals.</li>
+            </ul>
+
+            <h3>How to use</h3>
+            <ol>
+                <li>Open the converter by clicking the button below.</li>
+                <li>Enter the amount, choose source and target currencies, then click <strong>Convert</strong>.</li>
+                <li>The result will be displayed in the converter page.</li>
+            </ol>
+
+            <p>
+                <a class="btn" href="convert.html">Open Converter</a>
+            </p>
+
+            <p class="note">Note: Rates are example placeholders. For production use replace with live API rates.</p>
+        </section>
+    </main>
+    <script>
+        (function () {
+            const THEME_KEY = 'xyzThemePreference';
+            const themeToggleBtn = document.getElementById('themeToggle');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+            initTheme();
+            attachThemeListeners();
+
+            function initTheme() {
+                const savedTheme = localStorage.getItem(THEME_KEY);
+                const themeToApply = savedTheme || (prefersDark.matches ? 'dark' : 'light');
+                applyTheme(themeToApply, Boolean(savedTheme));
+            }
+
+            function attachThemeListeners() {
+                themeToggleBtn.addEventListener('click', () => {
+                    const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+                    applyTheme(nextTheme, true);
+                });
+
+                if (prefersDark.addEventListener) {
+                    prefersDark.addEventListener('change', handleSystemThemeChange);
+                } else if (prefersDark.addListener) {
+                    prefersDark.addListener(handleSystemThemeChange);
+                }
+            }
+
+            function handleSystemThemeChange(event) {
+                if (localStorage.getItem(THEME_KEY)) return;
+                applyTheme(event.matches ? 'dark' : 'light', false);
+            }
+
+            function applyTheme(theme, persist) {
+                document.body.dataset.theme = theme;
+                themeToggleBtn.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+                themeToggleBtn.setAttribute('aria-pressed', theme === 'dark');
+                if (persist) {
+                    localStorage.setItem(THEME_KEY, theme);
+                } else if (!localStorage.getItem(THEME_KEY)) {
+                    localStorage.removeItem(THEME_KEY);
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
